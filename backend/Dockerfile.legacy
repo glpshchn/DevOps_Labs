@@ -1,0 +1,7 @@
+# Только для проверки сканера. Образ не публикуется и не запускается.
+FROM node:20.11.0-bookworm
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --ignore-scripts --omit=dev --no-audit
+COPY server.js board.js ./
+CMD ["node","server.js"]
