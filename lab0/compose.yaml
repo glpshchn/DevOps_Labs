@@ -1,0 +1,33 @@
+name: opyat-lab0
+services:
+  db:
+    image: postgres:16.8-alpine
+    environment:
+      POSTGRES_DB: board
+      POSTGRES_USER: board
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Создай .env по инструкции в README}
+    volumes:
+      - records:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "board", "-d", "board"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  app:
+    build: ../backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: board
+      PGDATABASE: board
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      STATIC_DIR: /web
+      INSTANCE: lab0
+    volumes:
+      - ../web:/web:ro
+    ports:
+      - "127.0.0.1:8080:8000"
+volumes:
+  records:

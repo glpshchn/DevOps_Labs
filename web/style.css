@@ -1,0 +1,36 @@
+:root{--ink:#242327;--hot:#ce3718;--paper:#faf8f1;--rule:#d3d0c6}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1310px;padding:0 6vw;background:var(--paper);color:var(--ink);font:17px/1.45 Arial,sans-serif}
+header,main,.line,button{display:flex;align-items:center;justify-content:space-between}
+header{padding:21px 0;border-bottom:2px solid}
+strong{font-size:35px;letter-spacing:-2px;line-height:1}
+span{color:var(--hot)}
+time,small,.label,li::before{font:600 14px/1.5 ui-monospace,monospace}
+time{font-size:18px;letter-spacing:1px}
+main{align-items:flex-start;gap:8vw;padding:8vh 0}
+section,aside{flex:1;min-width:0}
+.label{text-transform:uppercase;letter-spacing:2px;margin:0 0 24px;color:var(--hot)}
+h1{font-size:clamp(54px,7vw,100px);line-height:.93;letter-spacing:-.075em;margin:0 0 46px}
+label,h2{font-weight:700}
+small{color:#626159}
+textarea,button{font:inherit;color:inherit;border:0;border-radius:14px}
+textarea{display:block;width:100%;margin:12px 0;padding:16px;border:1px solid #939289;resize:vertical;background:#fffefa}
+button{cursor:pointer;background:var(--ink);padding:13px 20px;width:100%;color:white;font-weight:700}
+button span{font-size:24px;color:#ffd568}
+button:hover{background:#403e45}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #3757bd;outline-offset:3px}
+aside{background:#e8e8de;border-radius:24px;padding:28px;min-height:440px}
+h2{font-size:24px;letter-spacing:-1px;margin:0}
+#reload{width:42px;height:42px;justify-content:center;border-radius:50%;background:var(--paper);font-size:24px;color:var(--ink)}
+#reload:hover{background:#ffd568}
+ol{list-style:none;padding:0;margin:20px 0 0;max-height:62vh;overflow:auto}
+li{border-radius:14px;background:#fffefa;padding:18px 20px;margin-bottom:12px;overflow-wrap:anywhere;font-size:19px}
+li:first-child{background:#ffd568}
+li::before{content:attr(data-id);display:block;font-size:13px;margin-bottom:8px}
+#empty{text-align:center;padding:24px 0}
+#empty h3{margin:12px 0 4px;letter-spacing:-.5px}
+#empty p{color:#606057;margin:0;font-size:15px}
+#error,.invalid{color:var(--hot)}
+#notice,#error{font-size:15px;margin-bottom:0}
+@media(max-width:760px){main{display:block;padding:32px 0}aside{min-height:0;padding:20px;margin-top:30px}h1{margin-bottom:28px;font-size:clamp(55px,13vw,78px)}h2{font-size:21px}header{padding:17px 0}}

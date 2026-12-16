@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Опять! — Доска опозданий</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <strong>опять<span>!</span></strong>
+    <time id="clock" aria-label="Местное время"></time>
+  </header>
+  <main>
+    <section>
+      <p class="label">Доска опозданий</p>
+      <h1>Почему<br>опоздал<span>?</span></h1>
+      <form>
+        <div class="line"><label for="reason">Твоя версия событий</label><small id="meter">0 / 140</small></div>
+        <textarea id="reason" placeholder="Будильник тоже проспал…" rows="3" required aria-describedby="meter"></textarea>
+        <button type="submit">На доску <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="notice" role="status"></p>
+    </section>
+    <aside>
+      <div class="line"><h2>Последние ответы</h2><button type="button" id="reload" aria-label="Обновить список" title="Обновить список">↻</button></div>
+      <ol></ol>
+      <div id="empty" hidden>
+        <svg viewBox="0 0 220 165" width="220" aria-hidden="true">
+          <g transform="rotate(-12 105 85)" stroke="#242327" stroke-width="5" stroke-linecap="round">
+            <path d="M75 132l-11 17m72-17 11 17M106 27V16m-9 0h18"/>
+            <path d="M41 63Q18 14 74 21Zm125 0q25-49-33-42Z" fill="#ff613b"/>
+            <circle cx="105" cy="85" r="60" fill="#ffd568"/>
+            <circle cx="105" cy="85" r="48" fill="#fffdf6"/>
+            <path d="M105 46v6m0 66v6m-39-39h6m66 0h6M84 67l21 18 23-19" fill="none"/>
+            <circle cx="105" cy="85" r="4" fill="#ff613b"/>
+            <path d="M173 35l12-10m-5 24 16-3M29 79l-13 3" fill="none"/>
+          </g>
+        </svg>
+        <h3>Все пришли вовремя?</h3>
+        <p>Пока никто не признался в опоздании.</p>
+      </div>
+      <p id="error" role="alert"></p>
+    </aside>
+  </main>
+</body>
+</html>
