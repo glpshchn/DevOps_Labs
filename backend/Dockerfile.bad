@@ -1,0 +1,9 @@
+# Включаем в runtime инструменты npm, тесты и кеш. Каждый COPY сбрасывает слой установки.
+FROM node:24.15.0-alpine3.23
+# Лишние инструменты разработки остаются в итоговом образе.
+RUN apk add --no-cache git curl bash
+WORKDIR /app
+COPY . .
+RUN npm install --ignore-scripts --no-audit --no-fund
+# Права root по умолчанию. Нет HEALTHCHECK.
+CMD ["node","server.js"]
