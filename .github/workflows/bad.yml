@@ -1,0 +1,12 @@
+name: Naive build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd backend && npm install && npm test
+        continue-on-error: true
+      - run: docker build -t board:latest -f backend/Dockerfile.bad backend
